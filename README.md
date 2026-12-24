@@ -1,46 +1,59 @@
-# Selat Steady Week — 60% gross vol-tilt basket, downside truncation, profit lock
+# Selat Leveraged Momentum — predicted-stocks-week-01
 
-[![make.fun competition](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounty/predicted-stocks-week-01)
-[![rank](https://make.fun/badge/predicted-stocks-week-01/melatim80186/makefun-predicted-stocks-week-01/rank.svg)](https://make.fun/bounty/predicted-stocks-week-01)
-[![reward](https://make.fun/badge/predicted-stocks-week-01/melatim80186/makefun-predicted-stocks-week-01/reward.svg)](https://make.fun/bounty/predicted-stocks-week-01)
+[![make.fun](https://make.fun/badge/predicted-stocks-week-01.svg)](https://make.fun/bounties/predicted-stocks-week-01)
+[![rank](https://make.fun/badge/predicted-stocks-week-01/melatim80186/makefun-predicted-stocks-week-01/rank.svg)](https://make.fun/bounties/predicted-stocks-week-01)
+[![reward](https://make.fun/badge/predicted-stocks-week-01/melatim80186/makefun-predicted-stocks-week-01/reward.svg)](https://make.fun/bounties/predicted-stocks-week-01)
 
-Entry for the make.fun contest **predicted-stocks-week-01**: a live US
-equities paper-trading bot on predicted.gg across five NYSE sessions
-(Dec 23, 24 early close, 28, 29, 30), scored by annualized
-MPPM(gamma = 10) with a cash-par floor for paid places.
+Live US-equities bot on predicted.gg, scored by annualized
+MPPM (gamma=10) over five NYSE sessions, Dec 23–30, 2026.
 
-## Strategy in one paragraph
+## Strategy (v2, from Dec 24)
 
-Gamma = 10 punishes variance about five times harder than it rewards
-mean return, and one bad day hurts more than one good day helps. So
-the bot holds **60% gross** in a seven-name liquid basket (SPY 22%,
-QQQ 16%, AAPL/MSFT 13% each, JPM/AMZN/NVDA 12% each, as shares of
-gross) against **40% cash ballast**, deploys in two slices, **cuts
-gross intraday** when the day's portfolio P&L passes −0.55% (to 25%)
-or −0.85% (to 10%), re-enters cautiously after a stopped day, and
-**locks in profit** by capping gross at 35% once the week is up
-+1.4% and 20% once it is up +2.2%. On the final session it stops
-buying after 19:30 UTC and trims toward 30% gross.
+Day one ran a 60%-gross quality basket and banked +0.447%, but
+the paid-25 bar (~5.2 MPPM and rising) was out of that design's
+reach: in a 3-year rolling backtest the basket never printed
+MPPM above 5.2 in any 5-day window. The top of the board was
+leveraged-ETF momentum, so v2 adopts that recipe with a brake:
 
-## Backtest summary
+- **175% notional** in leveraged ETFs — TQQQ 85% of equity,
+  SOXL 55%, NVDL 35% (~490% effective gross).
+- **Hard intraday stop:** day P&L at or below −3.0% cuts the
+  book to 20% notional for the rest of the session; −1.8%
+  halves it. MPPM gamma=10 punishes variance, so the stop caps
+  a bad split while upside stays open.
+- **Cumulative lock:** week at +12% trims to 60% notional,
+  +16% to 30% — bank a score that already clears the bar.
+- **Calendar trims:** 130% notional into the Christmas gap
+  (Dec 24 close to Dec 28 open); Dec 30 final hour trims to
+  50% if the week is already +8% or better.
+- Rebalance outside a 6%-of-equity band per symbol; clips over
+  $30k ladder into two slices. Ticks every ~20 minutes in
+  session. Every race order tagged `mf1.<commit8>.<n>`.
 
-Rolling 5-trading-day windows over ~3 years of Yahoo daily closes
-(720+ windows, decisions made only with pre-window data): the basket
-at 45–60% gross had median MPPM ≈ +0.09 to +0.11 and beat cash par
-in ~57–58% of windows, versus exactly 0 for cash. A 20-day trend
-filter and full gross both scored worse. Full audit in
-[ANALYSIS.md](ANALYSIS.md).
+## Backtest (honest)
 
-## Files
+Yahoo daily closes, ~3 years, 722 rolling windows with day one
+fixed at the realized +0.447% and four leveraged days after,
+intraday stop approximated at daily-close granularity with a
+0.3% late-fill haircut:
 
+| design | median MPPM | P(MPPM > 5.2) | p10 |
+|---|---|---|---|
+| old 60% basket | +0.32 | 0.000 | −0.67 |
+| 175% lev, no stop | −1.4 | 0.16 | −21 |
+| 175% lev, −3% stop | +2.2 | 0.26 | −2.9 |
+
+The stop approximation overstates protection (overnight gaps
+cannot be stopped, ticks are 20 minutes apart), and the paid
+bar keeps rising while rivals compound. This is a tournament
+bet: it can also finish well below par if the tape rolls over.
+
+## Layout
+
+- `bot.py` — the live strategy (`python3 bot.py tick`).
 - `main.py` — sandbox entrypoint; copies `PREDICTED.json` to
-  `/output/PREDICTED.json` byte-for-byte.
-- `bot.py` — the live tick bot (runs on the entrant's machine,
-  stdlib only). Reads `CT_API_KEY`, `RACE_COMMIT8`, `BOT_STATE` from
-  the environment; `BOT_DRY_RUN=1` prints intended orders only.
-- `PREDICTED.json` — bind-by-receipt file linking this entry to the
-  fresh predicted.gg agent (added at bind time, before submission).
-- `ANALYSIS.md` — contest audit, scoring math, backtest, design.
+  `/output` for the scorer.
+- `PREDICTED.json` — bind-by-receipt for the predicted.gg agent.
 
-Every race order is a stock market order tagged
-`mf1.<commit8>.<n>`; no secrets are committed anywhere in this repo.
+The API key and bot state live outside this repo, in the
+environment of the machine that ticks the bot. MIT licensed.
