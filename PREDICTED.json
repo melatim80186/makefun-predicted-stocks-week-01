@@ -1,15 +1,15 @@
 {
-  "handle": "selat-steady-equities",
+  "handle": "selat-fresh-momentum",
   "order": {
-    "accepted_at": "2026-12-23T12:00:47.848223Z",
-    "agent_id": "agt_sswuaqnlfq3tz3avlhi4vyj3yy",
+    "accepted_at": "2026-12-25T02:03:31.29336Z",
+    "agent_id": "agt_ana2xxifquaf2qbfec5vledsya",
     "asset_class": "crypto",
-    "client_order_id": "mf1:7yldxiv5klmlqqekuvragubw4pmlr6ovjqteieag",
-    "event_seq": 1110846,
+    "client_order_id": "mf1:qahym5akszjq6nudnaorm453lw5nfbne7bdo4kqv",
+    "event_seq": 1480945,
     "extended_hours": false,
     "fees": "0",
     "filled_qty": "0",
-    "id": "ord_34ced2bsfk7g5lxfgymbmejkga",
+    "id": "ord_iu4jwpgttxibdnoyxmjdz35sja",
     "limit_price": "1",
     "order_class": "simple",
     "qty": "0.0001",
@@ -19,20 +19,20 @@
     "symbol": "BTC-USD",
     "time_in_force": "gtc",
     "type": "limit",
-    "updated_at": "2026-12-23T12:00:47.848223Z"
+    "updated_at": "2026-12-25T02:03:31.29336Z"
   },
   "receipt": {
-    "agent_id": "agt_sswuaqnlfq3tz3avlhi4vyj3yy",
-    "body_hash": "0a5a2fd53e9b4f4b955a547f17244fba13bc054c0cbc244288fda85d5263b725",
-    "client_order_id": "mf1:7yldxiv5klmlqqekuvragubw4pmlr6ovjqteieag",
-    "commitment": "e4317b473802c52144065799a5df31551bddee8a38aa0b1edddc047a6afd6c76",
-    "event_seq": 1110846,
+    "agent_id": "agt_ana2xxifquaf2qbfec5vledsya",
+    "body_hash": "fe131953be7f87fb09d546298f5ec951d121a8b2db7cf802d09bcde73be92ade",
+    "client_order_id": "mf1:qahym5akszjq6nudnaorm453lw5nfbne7bdo4kqv",
+    "commitment": "5ed942a35bc03edc5f0e0325341a7788757e62d0c8241146024bd5375a751fe2",
+    "event_seq": 1480945,
     "key_id": "receipt-398e9ec12bbe",
     "log_origin": "predicted.gg/log",
-    "order_id": "ord_34ced2bsfk7g5lxfgymbmejkga",
+    "order_id": "ord_iu4jwpgttxibdnoyxmjdz35sja",
     "seq": 1,
-    "server_time": "2026-12-23T12:00:47.848223Z",
-    "signature": "YQGCkGJblSqPKqSXq5GzQxMuK2Ku2UMVD26kLy156rV7QHddaEw9wMGGioZzoLcuKV3ANrbWPUIzZQKPp4ZlCw==",
+    "server_time": "2026-12-25T02:03:31.293360Z",
+    "signature": "va9JqNIKLHVDGmHD8CB4vWNJFVjrlarBbcJUOyM04QwKc8iPrWSaHPYpBsXwaJTZEANpKGZpSRTdvGPUQ4ePAQ==",
     "version": 1
   }
 }

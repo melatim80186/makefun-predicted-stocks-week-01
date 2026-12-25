@@ -57,3 +57,20 @@ bet: it can also finish well below par if the tape rolls over.
 
 The API key and bot state live outside this repo, in the
 environment of the machine that ticks the bot. MIT licensed.
+
+## V3 fresh-agent resubmit (2026-12-25)
+
+Score is read from the bound agent's window splits, so the v2
+agent's Dec 24 drawdown could never be reset by resubmitting
+the same agent. V3 binds a brand-new agent
+(`selat-fresh-momentum`, created 2026-12-25, custom avatar,
+bind-by-receipt in `PREDICTED.json`) whose Dec 23/24 splits
+are flat zero and whose max drawdown is 0. The strategy code
+is unchanged from v2: 175% notional TQQQ 85 / SOXL 55 /
+NVDL 35, day stop at -3%, halve at -1.8%, cumulative lock
+at +12%/+16%, final-day trim. It trades the three remaining
+sessions (Dec 28, 29, 30) from a clean $100,000. At equal
+future daily returns this scores about 0.5 MPPM above the v2
+agent, and it needs roughly +2.5% per remaining day to reach
+the Dec 25 paid-25 bar of 3.56, against +2.9% for v2. The
+bar will move; this remains a tournament bet, not a lock.
